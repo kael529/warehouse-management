@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/demo/demo.iml" filepath="$PROJECT_DIR$/demo/demo.iml" />
+      <module fileurl="file://$PROJECT_DIR$/lys/lys.iml" filepath="$PROJECT_DIR$/lys/lys.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/springboot-vue-lys.iml" filepath="$PROJECT_DIR$/.idea/springboot-vue-lys.iml" />
+    </modules>
+  </component>
+</project>

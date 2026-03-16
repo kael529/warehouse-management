@@ -1,0 +1,43 @@
+用户访问 /Index/UserManger
+         ↓
+   路由守卫开始
+         ↓
+   检查路由是否存在？
+         ↓
+    不存在 → 检查是否有菜单数据？
+                ↓
+             有菜单 → 调用 addDynamicRoutes() 添加路由
+                ↓
+             执行 next({...to, replace: true})
+                ↓
+          重新进入路由守卫（这次路由存在了）
+                ↓
+              next() 放行
+                ↓
+          进入页面组件
+
+1.正常登录后跳转
+    用户登录成功
+        ↓
+    Vuex 中保存菜单（store.state.menu = [...]）
+        ↓
+    跳转到首页
+        ↓
+    路由守卫执行
+        ↓
+    直接从 Vuex 拿到菜单 → 添加路由
+
+2.刷新页面后跳转
+    用户刷新页面
+        ↓
+    Vuex 被清空（store.state.menu = []）
+        ↓
+    路由守卫执行
+        ↓
+    从 Vuex 拿不到菜单（menu = []）
+        ↓
+    进入 if 语句，从 localStorage 读取
+        ↓
+    localStorage 中有之前保存的菜单
+        ↓
+    拿到菜单数据 → 添加路由
